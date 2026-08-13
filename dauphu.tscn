@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ckdr0eiua2pbm"]
+
+[ext_resource type="Script" uid="uid://ckrlcomhtmcjv" path="res://Food.cs" id="1_qk2s3"]
+[ext_resource type="Texture2D" uid="uid://bvpxtwqlhs5eg" path="res://ASSET_ALIEn/ASSETGame/dauhu.png" id="2_qk2s3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_myikp"]
+size = Vector2(112, 113)
+
+[node name="Food" type="Area2D" unique_id=943193013 groups=["foods"]]
+script = ExtResource("1_qk2s3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680202977]
+position = Vector2(338.98685, 156.5)
+scale = Vector2(1.2225147, 1.3614455)
+texture = ExtResource("2_qk2s3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1680160392]
+position = Vector2(340, 155)
+shape = SubResource("RectangleShape2D_myikp")

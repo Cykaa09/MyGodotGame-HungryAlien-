@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dlhwnrvmsatdl"]
+
+[ext_resource type="Script" uid="uid://ckrlcomhtmcjv" path="res://Food.cs" id="1_5nxbh"]
+[ext_resource type="Texture2D" uid="uid://c6dwylm0j5b03" path="res://ASSET_ALIEn/foodfill/banh.png" id="2_5nxbh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_myikp"]
+size = Vector2(84, 85)
+
+[node name="Food" type="Area2D" unique_id=943193013 groups=["foods"]]
+script = ExtResource("1_5nxbh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680202977]
+position = Vector2(333.5, 138.95349)
+scale = Vector2(1.4218748, 0.97508305)
+texture = ExtResource("2_5nxbh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1680160392]
+position = Vector2(333, 137.5)
+shape = SubResource("RectangleShape2D_myikp")

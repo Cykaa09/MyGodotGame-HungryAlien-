@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://daueky2lvxt7w"]
+
+[ext_resource type="PackedScene" uid="uid://208ory2mlqvq" path="res://Player.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://dq1iwdy46dn20" path="res://Main.cs" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://c2io1ryh0hows" path="res://Food.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dhdiaju2e76jc" path="res://Pho.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://ly718i85q6wn" path="res://duahau.tscn" id="4_4c57u"]
+[ext_resource type="PackedScene" uid="uid://l1n48606bp8a" path="res://Bomb.tscn" id="4_5vw27"]
+[ext_resource type="Texture2D" uid="uid://dn72spg6u6gt4" path="res://ASSET_ALIEn/background.png" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://drkxa6lg2pm2f" path="res://banhchung.tscn" id="5_efxa6"]
+[ext_resource type="AudioStream" uid="uid://pahja4xv1ii1" path="res://ASSET_ALIEn/ASSETGame/vn.mp3" id="6_7mycd"]
+[ext_resource type="AudioStream" uid="uid://vmmxkyf58876" path="res://ASSET_ALIEn/ASSET_ALIEn/game over.mp3" id="7_272bh"]
+
+[node name="Main" type="Node2D" unique_id=1059366406 groups=["foods"]]
+script = ExtResource("1_lquwl")
+FoodScenes = Array[PackedScene]([ExtResource("3_1bvp3"), ExtResource("2_h2yge"), ExtResource("4_4c57u"), ExtResource("5_efxa6"), ExtResource("4_5vw27")])
+HungerDecreaseRate = 6.0
+
+[node name="Background" type="TextureRect" parent="." unique_id=657399548]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 691.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_lquwl")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Player" parent="." unique_id=1142315317 instance=ExtResource("1_0xm2m")]
+position = Vector2(30, -37)
+
+[node name="FoodTimer" type="Timer" parent="." unique_id=1873929949 groups=["foods"]]
+autostart = true
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=640561987 groups=["foods"]]
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 188.0
+offset_bottom = 36.0
+
+[node name="HungerBar" type="ProgressBar" parent="." unique_id=567855307]
+offset_left = -4.0
+offset_top = 55.0
+offset_right = 186.0
+offset_bottom = 82.0
+value = 100.0
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=403543427]
+visible = false
+offset_left = 253.0
+offset_top = 133.0
+offset_right = 921.0
+offset_bottom = 458.0
+text = "
+
+
+                              
+
+															Game Over
+
+
+
+
+
+
+"
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=723436138]
+stream = ExtResource("7_272bh")
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=1062095424]
+stream = ExtResource("6_7mycd")
+autoplay = true
+
+[connection signal="area_entered" from="Player" to="Player" method="OnAreaEntered"]
+[connection signal="timeout" from="FoodTimer" to="." method="OnFoodTimerTimeout"]

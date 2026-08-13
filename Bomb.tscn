@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://l1n48606bp8a"]
+
+[ext_resource type="Script" uid="uid://ckrlcomhtmcjv" path="res://Food.cs" id="1_a4im0"]
+[ext_resource type="Texture2D" uid="uid://rfwnup7iltxs" path="res://ASSET_ALIEn/bomb-removebg-preview.png" id="2_a4im0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lmso4"]
+radius = 43.17479
+
+[node name="Bomb" type="Area2D" unique_id=1537280739 groups=["bombs"]]
+script = ExtResource("1_a4im0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1027280533]
+position = Vector2(162.5, 68.5)
+scale = Vector2(0.25000003, 0.20199999)
+texture = ExtResource("2_a4im0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2015576360]
+position = Vector2(157, 78)
+shape = SubResource("CircleShape2D_lmso4")
